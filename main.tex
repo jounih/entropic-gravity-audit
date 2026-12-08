@@ -1,0 +1,1182 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,booktabs,array,enumitem,graphicx,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[hmargin=0.82in,vmargin=0.78in,headheight=13pt]{geometry}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=*}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+\hypersetup{
+  pdftitle={Ghost Instabilities, Lorentzian Krein Obstructions, Unstable de Sitter Saddles, and Perturbed Black Holes in Logarithmic Entropic Gravity},
+  pdfauthor={Jouni Helminen}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\GGB}{\mathcal{G}_{\mathrm{GB}}}
+\newcommand{\Ksc}{\mathcal{K}}
+\newcommand{\Rop}{\mathscr{R}}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\tG}{\tilde{\mathbf{G}}}
+\newcommand{\tg}{\tilde{g}}
+\newcommand{\tR}{\tilde{\bm{\mathcal{R}}}}
+\newcommand{\tM}{\tilde{\mathbf{M}}}
+\newcommand{\tI}{\tilde{\mathbf{I}}}
+\newcommand{\tGcal}{\tilde{\bm{\mathcal{G}}}}
+\newcommand{\tTh}{\tilde{\bm{\Theta}}}
+
+\title[Ghost Instabilities, Krein Obstructions, de Sitter Saddles, and Black Holes]{%
+  Ghost Instabilities, Lorentzian Krein Obstructions, Unstable de~Sitter Saddles,\\
+  and Perturbed Black Holes in Logarithmic Entropic Gravity}
+\author{Jouni Helminen}
+\address{Independent researcher}
+\email{jouni@helminen.co}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 83D05, 83C57, 83F05; Secondary 83C45, 46C20, 81T25}
+
+\begin{document}
+
+\begin{abstract}
+A properly trace-corrected relative entropy vanishes to second order at flat
+space, so for the curvature-deformed fiber metric $Q = I - \beta\Rop$ the
+linear Einstein--Hilbert term $+3\beta R$ exists only because the trace
+correction is omitted. We analyze the four-dimensional differential-form
+logarithmic action
+$\mathcal{S} = \ell_P^{-4}\int\sqrt{-g}\,[-\Tr_F\ln(\tG\tg^{-1})]\,d^4x$
+proposed by Bianconi [\emph{Phys.\ Rev.\ D} \textbf{111}, 066001 (2025)] across
+linearized perturbations, Lorentzian spectral geometry, FLRW cosmology, and
+spherical black holes. Expanding the full matrix logarithm yields
+$3\beta R + \frac{5}{4}\beta^2 C^2 + \frac{5}{6}\beta^2 R^2 - \frac{3}{4}\beta^2\GGB$:
+a Stelle-type theory whose quadratic perturbation action around Minkowski space
+coincides with its $O(\beta^2)$ truncation, giving a healthy Starobinsky-type
+scalaron ($m_0^2 = +3/(5\beta)$) and a tachyonic spin-$2$ Ostrogradsky ghost
+($m_2^2 = -6/(5\beta)$) that persists in the auxiliary $G$-field formulation.
+In Lorentzian signature $(-,+,+,+)$, $\tG\tg^{-1}$ becomes an indefinite Krein
+operator whose boost-type perturbations produce complex eigenvalues $1 \pm ib$
+while supercritical timelike and electric fields hit logarithmic branch cuts.
+The unique vacuum de~Sitter point lies at $12\beta H_*^2 \approx 0.84$, close
+to the branch singularity, and is a dynamically unstable saddle. Exact
+Schwarzschild survives quadratic order by $4\mathrm{D}$ Bach-flatness but
+receives relative $O(\beta^2)$ cubic-curvature corrections shrinking the
+horizon by $-5\beta^2/(72 M^3)$ and raising $T_H$ by $+\beta^2/(72 M^4)$.
+Crucially, every pathology lives where $\beta\mathcal{R} \sim 1$, above the
+Planck scale fixed by $G_N = 48\pi\beta$ ($|m_2| \approx 13.5\,M_P$,
+$m_0 \approx 9.5\,M_P$, $H_* \approx 3.25\,M_P$), showing that UV
+completion---rather than an infrared breakdown of general relativity---is
+required.
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+% ============================================================================
+\section{Introduction}\label{sec:intro}
+% ============================================================================
+
+Deriving gravitational dynamics from thermodynamic or information-theoretic
+principles has motivated several major programs: Jacobson's horizon equation of
+state and entanglement equilibrium~\cite{Jacobson1995,Jacobson2016} (extended
+to higher-curvature gravity by Bueno, Min, Speranza, and
+Visser~\cite{BuenoMinSperanzaVisser2017}), Padmanabhan's holographic
+equipartition~\cite{Padmanabhan2010}, Verlinde's entropic-force
+proposal~\cite{Verlinde2011}, Chamseddine and Connes's spectral
+action~\cite{ChamseddineConnes1997}, and operator-algebraic constructions of
+Type~$\mathrm{II}_\infty$ and Type~$\mathrm{II}_1$ gravitational crossed
+products~\cite{Witten2022,CLPW2023}. Any local covariant action that augments
+the Einstein--Hilbert Lagrangian with higher-curvature invariants or matrix
+logarithms of curvature operators faces the standard diagnostics of
+higher-derivative gravity established by Stelle~\cite{Stelle1977,Stelle1978},
+Starobinsky~\cite{Starobinsky1980}, Simon~\cite{Simon1990},
+Donoghue~\cite{Donoghue1994}, Woodard~\cite{Woodard2015},
+L\"u--Perkins--Pope--Stelle~\cite{LuPerkinsPopeStelle2015},
+Bueno--Cano~\cite{BuenoCano2016}, and Cano--Ruip\'erez~\cite{CanoRuiperez2019}:
+linearized Minkowski stability, Lorentzian spectral positivity, cosmological
+fixed points, and perturbative black-hole solutions.
+
+In~\cite{Bianconi2025}, Bianconi introduced a covariant four-dimensional action
+built from the matrix logarithm of a curvature- and matter-induced fiber metric
+$\tG = \tg + \alpha\tM - \beta\tR$ on the $11$-dimensional exterior-algebra
+bundle $E = \Lambda^0 \oplus \Lambda^1 \oplus \Lambda^2$, reformulated via an
+auxiliary $G$-field $\tGcal$ carrying an emergent cosmological term
+$\Lambda_{\Gcal}$. Because the action is explicit and generates the
+Einstein--Hilbert term $+3\beta R$ alongside an infinite curvature series, it
+can be evaluated completely in closed form.
+
+A single physical theme unites our findings: \emph{every pathology of this
+model lives where $\beta\mathcal{R} \sim 1$, above the Planck cutoff
+$M_P := G_N^{-1/2}$ fixed by Newton matching $G_N = 48\pi\beta$.} The spin-$2$
+ghost sits at $|\beta m_2^2| = 6/5$ ($|m_2| \approx 13.5\,M_P$), the
+Starobinsky-type scalaron at $\beta m_0^2 = 3/5$ ($m_0 \approx 9.5\,M_P$), the
+unique de~Sitter saddle at $12\beta H_*^2 = 0.843$ ($84\%$ of the way to the
+logarithmic branch point, $H_* \approx 3.25\,M_P$), and the off-shell
+Schwarzschild branch point at super-Planckian curvature $K = 3/\beta^2$
+($K^{1/4} \approx 16.2\,M_P$). These instabilities therefore obstruct reading
+the local action as a UV-complete classical or quantum-informational theory,
+while leaving an order-reduced low-energy effective field theory
+($|\beta p^2| \ll 1$)~\cite{Simon1990,Donoghue1994} well-behaved at macroscopic
+scales. Table~\ref{tab:overview} summarizes our five main theorems; routine
+variational consistency checks are placed in Appendix~\ref{app:variational},
+and a separate note on discrete lattice plaquette couplings appears in
+Appendix~\ref{app:lattice}. All symbolic identities and numerical values are
+reproduced by the companion script \texttt{verify\_entropic\_gravity\_audit.py}.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the five structural results for the four-dimensional
+logarithmic entropic gravity action~\cite{Bianconi2025} under Newton matching
+$G_N = 48\pi\beta$ ($M_P = G_N^{-1/2}$).}
+\label{tab:overview}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}%
+  >{\raggedright\arraybackslash}p{0.23\linewidth}%
+  >{\raggedright\arraybackslash}p{0.15\linewidth}%
+  >{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Diagnostic Axis} & \textbf{Scale / Regime} & \textbf{Mathematical Finding} \\
+\midrule
+Minkowski perturbation spectrum (Thm.~\ref{thm:ghost})
+  & $|m_2| \approx 13.5\,M_P$, $m_0 \approx 9.5\,M_P$
+  & Full-log quadratic action equals its $O(\beta^2)$ truncation: $3\beta R + \frac{5}{4}\beta^2 C^2 + \frac{5}{6}\beta^2 R^2 - \frac{3}{4}\beta^2\GGB$. Healthy scalaron $m_0^2 = +\frac{3}{5\beta}$ and tachyonic spin-$2$ ghost $m_2^2 = -\frac{6}{5\beta}$ (retained by $\tGcal$, $\det K = -\frac{5}{2}\beta^2 < 0$). \\
+\addlinespace[2.5pt]
+Lorentzian spectral geometry (Thm.~\ref{thm:krein})
+  & Indefinite Krein
+  & In $(-,+,+,+)$, boost-type perturbation $\delta G_{01} = b > 0$ gives complex eigenvalues $1 \pm ib$ and contraction $\Tr_F(\delta\mathbf{G}\,\delta\mathbf{G}^\star) = -2b^2 < 0$ (while $\Tr\ln\mathbf{N} = \ln(1+b^2)$ stays real); $\dot\phi^2 \ge 1/\alpha$ and $\mathbf{E}^2 - \mathbf{B}^2 \ge 1/(2\alpha)$ hit log branch cuts; null waves form nilpotent Jordan blocks. \\
+\addlinespace[2.5pt]
+Homogeneous FLRW \& de~Sitter (Thm.~\ref{thm:desitter})
+  & $H_* \approx 3.25\,M_P$
+  & $F(x) = x L'(x) - 2L(x) = 0$ has no AdS root ($x < 0$) and a unique positive root $x_* = 0.070234$ ($12x_* = 0.843$, $G_N H_*^2 = 10.59$); unstable saddle ($s_+/H_* = +0.7823$, $s_-/H_* = -3.7823$); $\beta\Lambda_{\mathrm{eff}} = 0.2107 \neq \beta\Lambda_{\Gcal}(x_*) = 1.8524$. Late-time $\Lambda_{\Gcal}/(3H_0^2)|_{\dot H=0} \approx 1.62\times 10^{-123}$. \\
+\addlinespace[2.5pt]
+Perturbed Schwarzschild black hole (Thm.~\ref{thm:bh})
+  & Relative $O(\beta^2)$ ($K_{\mathrm{crit}}^{1/4} \approx 16.2\,M_P$)
+  & Schwarzschild solves relative $O(\beta^0)$ and $O(\beta^1)$ (Bach-flatness) but fails at relative $O(\beta^2)$ (cubic Riemann). Perturbative analytic branch: $m(r) = M + \beta^2 M^2(196M - 108r)/(9r^6)$, $\Phi(r) = -12\beta^2 M^2/r^6$, $\delta r_H = -5\beta^2/(72 M^3)$, $\delta T_H/T_H = +\beta^2/(72 M^4)$. Off-shell $r_{\mathrm{crit}} = (4\beta M)^{1/3}$ sits at $K = 3/\beta^2$. \\
+\addlinespace[2.5pt]
+Normalization dichotomy (Thm.~\ref{thm:parity})
+  & $Q = I - \beta\Rop$
+  & Decoupled Schur mixing $-\ln\det(I-X)$ and nonnegative trace-corrected/normalized divergences vanish to second order at flat space; $+3\beta R$ exists only because the trace correction is omitted. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Continuum Action and Planck Normalization}\label{sec:action}
+% ============================================================================
+
+We work in four spacetime dimensions ($D = 4$) with Lorentzian signature
+$(-,+,+,+)$ and natural units $\hbar = c = 1$, matching~\cite{Bianconi2025}.
+On a smooth Lorentzian manifold $(M^4, g)$, consider the $11$-dimensional
+exterior-form fiber bundle
+\[
+  E := \Lambda^0(T^*M) \oplus \Lambda^1(T^*M) \oplus \Lambda^2(T^*M),
+  \qquad \dim E_x = 1 + 4 + 6 = 11.
+\]
+The default topological fiber metric $\tg$ on $E_x$ is block-diagonal,
+\begin{equation}\label{eq:default-metric}
+  \tg = 1 \;\oplus\; g_{\mu\nu}\,dx^\mu \otimes dx^\nu
+  \;\oplus\; [g_{(2)}]_{\mu\nu\rho\sigma}\,(dx^\mu \wedge dx^\nu)\otimes(dx^\rho \wedge dx^\sigma),
+  \qquad
+  [g_{(2)}]_{\mu\nu\rho\sigma} := \frac{1}{2}\bigl(g_{\mu\rho}g_{\nu\sigma} - g_{\mu\sigma}g_{\nu\rho}\bigr),
+\end{equation}
+and the curvature- and matter-induced fiber metric of~\cite{Bianconi2025} is
+\begin{equation}\label{eq:induced-metric}
+  \tG := \tg + \alpha\tM - \beta\tR,
+  \qquad
+  \tR := R \;\oplus\; \bigl(R_{\mu\nu}\,dx^\mu \otimes dx^\nu\bigr)
+  \;\oplus\; R_{\mu\nu\rho\sigma}\,(dx^\mu \wedge dx^\nu)\otimes(dx^\rho \wedge dx^\sigma),
+\end{equation}
+with coupling constants $\alpha = \alpha'\ell_P^4 > 0$ and
+$\beta = \beta'\ell_P^2 > 0$ and matter tensor $\tM$ (augmented in Appendix~A
+of~\cite{Bianconi2025} by a $U(1)$ gauge term $\alpha\tilde{\mathbf{F}}$ built
+from $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$).
+
+\paragraph{Ordered-pair bivector convention.}
+Because $[g_{(2)}]_{\mu\nu\rho\sigma}$ includes the antisymmetrization factor
+$1/2$ whereas the $2$-form curvature block in~\eqref{eq:induced-metric} inserts
+$R_{\mu\nu\rho\sigma}$ directly, raising the second index pair with
+$[g_{(2)}^{-1}]^{\alpha\beta\rho\sigma} = g^{\alpha\rho}g^{\beta\sigma} - g^{\alpha\sigma}g^{\beta\rho}$
+produces an explicit factor of~$2$ on the $6$-dimensional ordered-pair basis
+$\{\mu < \nu\}$ of $\Lambda^2$. Writing the mixed curvature endomorphism as
+$\Rop := \tR\,\tg^{-1} = \Rop_0 \oplus \Rop_1 \oplus \Rop_2$, its three blocks
+act as
+\begin{equation}\label{eq:curv-endomorphism}
+  \Rop_0 = R, \qquad
+  (\Rop_1)_\mu{}^{\nu} = R_\mu{}^\nu, \qquad
+  (\Rop_2\,\zeta)_{\mu\nu} = R_{\mu\nu}{}^{\rho\sigma}\zeta_{\rho\sigma}
+  \quad\bigl((\Rop_2)_{(\mu<\nu),(\rho<\sigma)} = 2 R_{\mu\nu}{}^{\rho\sigma}\bigr).
+\end{equation}
+Summing over all index pairs yields the $2$-form traces
+\begin{align}
+  \Tr_{\Lambda^2}(\Rop_2)
+  &= \sum_{\mu<\nu} 2 R_{\mu\nu}{}^{\mu\nu}
+   = \sum_{\mu,\nu} R_{\mu\nu}{}^{\mu\nu} = R, \label{eq:tr2-1} \\
+  \Tr_{\Lambda^2}(\Rop_2^2)
+  &= \sum_{\mu<\nu}\sum_{\rho<\sigma} 4 R_{\mu\nu}{}^{\rho\sigma} R_{\rho\sigma}{}^{\mu\nu}
+   = \sum_{\mu,\nu,\rho,\sigma} R_{\mu\nu}{}^{\rho\sigma} R_{\rho\sigma}{}^{\mu\nu}
+   = R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma} =: \Ksc, \label{eq:tr2-2}
+\end{align}
+where $\Ksc$ is the Kretschmann scalar. As a check on de~Sitter space of Hubble
+parameter~$H$ ($R_{\mu\nu\rho\sigma} = H^2(g_{\mu\rho}g_{\nu\sigma} - g_{\mu\sigma}g_{\nu\rho})$),
+$(\Rop_2\zeta)_{\mu\nu} = 2H^2\zeta_{\mu\nu}$ has six eigenvalues $2H^2$,
+giving trace $12H^2 = R$ and squared trace $6(2H^2)^2 = 24H^4 = \Ksc$.
+
+\paragraph{Bare logarithmic action, Newton matching, and auxiliary $G$-field.}
+The bare continuum action of~\cite{Bianconi2025} is
+\begin{equation}\label{eq:bare-action}
+  \mathcal{S}
+  = \frac{1}{\ell_P^4}\int \sqrt{-g}\,\mathcal{L}\,d^4x,
+  \qquad
+  \mathcal{L} := -\Tr_F\ln\!\bigl(\tG\,\tg^{-1}\bigr)
+  = -\ln\det\!\bigl(\tI_{11} + \alpha\tM\tg^{-1} - \beta\Rop\bigr).
+\end{equation}
+In vacuum ($\tM = 0$), expanding to first order in~$\beta$ gives
+$\mathcal{L}_{\mathrm{vac}} = \beta\Tr_F(\Rop) + O(\beta^2) = 3\beta R + O(\beta^2)$.
+Matching $\mathcal{S}_{\mathrm{EH}} = \frac{3\beta}{\ell_P^4}\int\sqrt{-g}\,R\,d^4x
+= \frac{1}{16\pi G_N}\int\sqrt{-g}\,R\,d^4x$ fixes
+\begin{equation}\label{eq:newton-norm}
+  G_N = \frac{\ell_P^4}{48\pi\beta}.
+\end{equation}
+Adopting the Planck normalization $\ell_P^2 = G_N =: M_P^{-2}$ locks $\beta$
+completely:
+\begin{equation}\label{eq:planck-lock}
+  \frac{3\beta}{G_N^2} = \frac{1}{16\pi G_N}
+  \quad\Longleftrightarrow\quad
+  G_N = 48\pi\beta
+  \quad\Longleftrightarrow\quad
+  \beta' := \frac{\beta}{\ell_P^2} = \frac{1}{48\pi}.
+\end{equation}
+Introducing auxiliary fiber endomorphisms $\tTh$ and
+$\tGcal = \Gcal_{(0)} \oplus \Gcal_{(1)} \oplus \Gcal_{(2)}$, eliminating
+$\tTh = \tGcal^{-1}$ from
+$\tilde{\mathcal{L}} := -\Tr_F\ln\tTh - \Tr_F[\tGcal(\tG\tg^{-1} - \tTh)]$
+yields the auxiliary $G$-field reformulation of~\cite{Bianconi2025}:
+\begin{equation}\label{eq:gfield-action}
+  \tilde{\mathcal{L}} = \beta\bigl(\mathcal{R}_{\Gcal} - 2\Lambda_{\Gcal}\bigr) - \alpha\mathcal{M}_{\Gcal},
+  \qquad
+  \mathcal{R}_{\Gcal} := \Tr_F(\tGcal\Rop),
+  \qquad
+  \Lambda_{\Gcal} := \frac{1}{2\beta}\Tr_F\!\bigl(\tGcal - \tI_{11} - \ln\tGcal\bigr),
+\end{equation}
+with algebraic equation of motion
+$\tGcal^{-1} = \tI_{11} + \alpha\tM\tg^{-1} - \beta\Rop$. Throughout this
+paper, we denote the normalized vacuum field equations relative to the leading
+Einstein--Hilbert order by
+\begin{equation}\label{eq:norm-eom}
+  E^\mu{}_\nu := -\frac{1}{\beta\sqrt{-g}}\,g^{\mu\alpha}\frac{\delta(\ell_P^4\mathcal{S}_{\mathrm{vac}})}{\delta g^{\alpha\nu}} = 0,
+\end{equation}
+so that $E^\mu{}_\nu = 3 G^\mu{}_\nu + O(\beta)$, where $O(\beta^k)$ in
+$E^\mu{}_\nu$ always refers to order $\beta^k$ \emph{relative} to the
+Einstein--Hilbert term (arising from the $O(\beta^{k+1})$ term in
+$\mathcal{L}_{\mathrm{vac}}$). Appendix~\ref{app:variational} records our
+symbolic checks of the Sectors $0,1,2$ Euler--Lagrange variations, Jacobi's
+formula, Appendix~A $U(1)$ invariance, and contracted Bianchi identity.
+
+% ============================================================================
+\section{Quadratic Curvature Expansion and Tachyonic Spin-2 Ghost}\label{sec:ghost}
+% ============================================================================
+
+Minkowski space ($\tGcal = \tI_{11}$, $\Lambda_{\Gcal} = 0$) solves the vacuum
+equations of~\eqref{eq:bare-action}. We now compute the linearized perturbation
+spectrum around Minkowski space.
+
+\begin{theorem}[Full-Logarithm Quadratic Equivalence and Tachyonic Spin-$2$ Ghost]\label{thm:ghost}
+Consider the vacuum action~\eqref{eq:bare-action} ($\tM = 0$, $\beta > 0$) in
+four-dimensional Lorentzian signature $(-,+,+,+)$.
+\begin{enumerate}
+  \item \emph{($O(\beta^2)$ curvature expansion.)} Expanding
+    $\mathcal{L}_{\mathrm{vac}} = -\Tr_F\ln(\tI_{11} - \beta\Rop)$ to second
+    order in $\beta$ gives the $4\mathrm{D}$ basis decomposition
+    \begin{align}
+      \mathcal{L}_{\mathrm{vac}}
+      &= 3\beta R + \frac{1}{2}\beta^2\!\left(R^2 + R_{\mu\nu}R^{\mu\nu} + R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}\right) + O(\beta^3) \nonumber \\
+      &= 3\beta R + \frac{5}{4}\beta^2 C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma}
+         + \frac{5}{6}\beta^2 R^2 - \frac{3}{4}\beta^2 \GGB + O(\beta^3), \label{eq:quad-expansion}
+    \end{align}
+    where $C_{\mu\nu\rho\sigma}$ is the Weyl tensor and
+    $\GGB := \Ksc - 4 R_{\mu\nu}R^{\mu\nu} + R^2$ is the $4\mathrm{D}$
+    Gauss--Bonnet density.
+  \item \emph{(Full-logarithm quadratic equivalence.)} For any perturbation
+    $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ around Minkowski space, the
+    quadratic action of the full matrix logarithm~\eqref{eq:bare-action} equals
+    that of its $O(\beta^2)$ truncation~\eqref{eq:quad-expansion}:
+    \begin{equation}\label{eq:full-log-equiv}
+      \mathcal{S}_{\log}^{(2)}[\eta, h]
+      = \mathcal{S}_{3\beta R + \frac{5}{4}\beta^2 C^2 + \frac{5}{6}\beta^2 R^2}^{(2)}[\eta, h].
+    \end{equation}
+  \item \emph{(Linearized Minkowski spectrum.)} In momentum space
+    ($p^2 = -\omega^2 + \mathbf{k}^2 = -m^2$), the linearized equations of the
+    full logarithmic action yield a massive spin-$0$ trace mode and a
+    transverse-traceless (TT) spin-$2$ dispersion relation:
+    \begin{align}
+      \text{Spin-}0\text{ (trace):}\quad & (5\beta p^2 + 3) R^{(1)} = 0
+      \quad\Longrightarrow\quad m_0^2 = +\frac{3}{5\beta} > 0, \label{eq:spin0-disp} \\
+      \text{Spin-}2\text{ (TT):}\quad & \frac{1}{2}\beta p^2(5\beta p^2 - 6) h_{\mathrm{TT}} = 0
+      \quad\Longrightarrow\quad m_2^2 = -\frac{6}{5\beta} < 0. \label{eq:spin2-disp}
+    \end{align}
+    The spin-$0$ pole is a healthy Starobinsky-type scalaron with mass
+    $m_0 = \sqrt{144\pi/5}\,M_P \approx 9.51\,M_P$ under~\eqref{eq:planck-lock}.
+    The massive spin-$2$ pole has opposite propagator residue to the massless
+    graviton and spacelike $p^2 = +6/(5\beta)$, making it a tachyonic
+    Ostrogradsky ghost at $|m_2| = \sqrt{288\pi/5}\,M_P \approx 13.45\,M_P$
+    with exponential growth rate $\sqrt{6/(5\beta) - k^2}$ for spatial
+    wavenumbers $k^2 < 6/(5\beta)$.%
+    \footnote{The negative $m_2^2 = -6/(5\beta)$ here reflects the positive
+    Weyl-squared coefficient $+\frac{5}{4}\beta^2 C^2$ generated directly by
+    $-\ln\det(\tI_{11}-\beta\Rop)$, in contrast to heat-kernel spectral actions
+    whose $C^2$ term carries the opposite sign and yields a non-tachyonic
+    Stelle mass $m_2^2 > 0$.}
+  \item \emph{(Sign-flip trade-off and auxiliary $G$-field equivalence.)}
+    Reversing $\beta \mapsto -\beta$ and $\mathcal{S} \mapsto -\mathcal{S}$
+    (keeping the massless graviton kinetic sign positive) moves the spin-$2$
+    pole to $m_2^2 = +6/(5|\beta|) > 0$ (an ordinary non-tachyonic Ostrogradsky
+    ghost) while turning the spin-$0$ scalaron tachyonic at
+    $m_0^2 = -3/(5|\beta|) < 0$; thus no sign choice eliminates both a ghost
+    and a tachyon simultaneously. Expanding the auxiliary $G$-field
+    $\tGcal = \tI_{11} + X$ in~\eqref{eq:gfield-action} reproduces the same
+    TT ghost: after projecting $X$ onto the TT auxiliary scalar $\chi$, the
+    two-field kinetic matrix has $\det K = -\frac{5}{2}\beta^2 < 0$
+    (sign-invariant under all real nonsingular linear field redefinitions by
+    Sylvester's law of inertia) and diagonalizes to
+    \begin{equation}\label{eq:aux-diag}
+      \mathcal{L}_{\mathrm{aux}}(\tilde{h}, \chi)
+      = -\frac{3\beta}{2}(\partial\tilde{h})^2
+        + \frac{5\beta}{12}(\partial\chi)^2 - \frac{1}{2}\chi^2.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), expanding $-\ln(1 - \beta\lambda) = \sum_{n=1}^\infty \frac{\beta^n}{n}\lambda^n$
+and applying~\eqref{eq:tr2-1}--\eqref{eq:tr2-2} gives $\Tr_F(\Rop) = 3R$ and
+$\Tr_F(\Rop^2) = R^2 + R_{\mu\nu}R^{\mu\nu} + \Ksc$. Using
+$C^2 = \Ksc - 2 R_{\mu\nu}^2 + \frac{1}{3}R^2$ and
+$\GGB = \Ksc - 4 R_{\mu\nu}^2 + R^2$ in $D = 4$, solving
+$\frac{1}{2}(R^2 + R_{\mu\nu}^2 + \Ksc) = a C^2 + b R^2 + c\GGB$ yields
+$a = \frac{5}{4}$, $b = \frac{5}{6}$, $c = -\frac{3}{4}$,
+proving~\eqref{eq:quad-expansion}.
+
+For~(2), because $\Rop[\eta] = 0$, every component of $\Rop$ starts at
+$O(h)$, so $\Tr_F(\Rop^n) = O(h^n) \subseteq O(h^3)$ for all $n \ge 3$, and
+$\sqrt{-g} = 1 + O(h)$ cannot lower the order in~$h$. Since $\int\sqrt{-g}\,\GGB\,d^4x$
+is topological in $D = 4$, its quadratic variation vanishes,
+proving~\eqref{eq:full-log-equiv}. Unlike infinite-derivative gravity where
+nonlocal form factors act on~$\Box$~\cite{Biswas2012}, the logarithm here acts
+pointwise on~$\Rop$ and cannot modify the linearized propagator around flat
+space.
+
+For~(3), take a TT plane wave
+$g_{\mu\nu} = \eta_{\mu\nu} + \epsilon\,h(t,z)(\delta_\mu^1\delta_\nu^2 + \delta_\mu^2\delta_\nu^1)$.
+At $O(\epsilon^2)$, $\sqrt{-g}\,R = -\frac{1}{2}\epsilon^2(\partial h)^2 + \text{t.d.}$,
+$R_{\mu\nu} = -\frac{1}{2}\epsilon\,\Box h\,(\delta_\mu^1\delta_\nu^2 + \delta_\mu^2\delta_\nu^1) + O(\epsilon^2)$,
+$R_{\mu\nu}R^{\mu\nu} = \frac{1}{2}\epsilon^2(\Box h)^2$, and
+$C^2 = 2R_{\mu\nu}^2 + \GGB = \epsilon^2(\Box h)^2 + \text{t.d.}$ Substituting
+into~\eqref{eq:quad-expansion} gives
+\begin{equation}\label{eq:tt-lag}
+  \mathcal{L}_{\mathrm{TT}}^{(2)}
+  = -\frac{3\beta}{2}(\partial h)^2 + \frac{5\beta^2}{4}(\Box h)^2.
+\end{equation}
+Varying~\eqref{eq:tt-lag} yields $3\beta\Box h + \frac{5}{2}\beta^2\Box^2 h = 0$,
+which in momentum space ($\Box \to -p^2$) becomes
+$\frac{1}{2}\beta p^2(5\beta p^2 - 6) = 0$, matching Stelle's
+formula~\cite{Stelle1977,Stelle1978} with explicit map $M^2/2 = 3\beta$ and
+$f^2 = -2/(5\beta^2)$ (so $m_2^2 = M^2 f^2/2 = -6/(5\beta)$). Partial
+fractions of the propagator
+\[
+  \frac{2}{\beta p^2(5\beta p^2 - 6)}
+  = -\frac{1}{3\beta}\frac{1}{p^2} + \frac{1}{3\beta}\frac{1}{p^2 - 6/(5\beta)}
+\]
+confirm opposite residues for the massless and massive poles, establishing the
+Ostrogradsky ghost. In the spin-$0$ sector, taking the trace of the linearized
+field equation of $3\beta R + \frac{5}{6}\beta^2 R^2$ directly yields
+$-3\beta R^{(1)} + 5\beta^2\Box R^{(1)} = 0$, i.e.\ $(5\beta p^2 + 3)R^{(1)} = 0$,
+with positive residue $(5\beta)^{-1}$ at $p^2 = -m_0^2 = -3/(5\beta)$.
+(Equivalently, inserting $g_{\mu\nu} = (1 + \epsilon\psi)\eta_{\mu\nu}$ yields
+$3\beta p^2(5\beta p^2 + 3)\psi = 0$, where the $p^2 = 0$ factor is the
+standard constrained conformal mode of Einstein--Hilbert gravity rather than a
+propagating state.)
+
+For~(4), reversing $\beta \to -\beta$ and $\mathcal{S} \to -\mathcal{S}$ flips
+the sign of $m_2^2$ and $m_0^2$ simultaneously while leaving the relative ghost
+residue of the spin-$2$ pole unchanged. For the auxiliary $G$-field
+action~\eqref{eq:gfield-action} in vacuum, expand $\tGcal = \tI_{11} + X$:
+since $\tGcal - \tI_{11} - \ln\tGcal = \frac{1}{2}X^2 + O(X^3)$, we obtain
+\begin{equation}\label{eq:X-expansion}
+  \tilde{\mathcal{L}}
+  = \beta\Tr_F(\Rop) + \beta\Tr_F(X\Rop) - \frac{1}{2}\Tr_F(X^2) + O(X^3).
+\end{equation}
+At quadratic order in $(h, X)$, $X$ is algebraic: its Euler--Lagrange equation
+is $X = \beta\Rop^{(1)}$, and substituting back recovers
+$\beta\Tr_F(\Rop) + \frac{1}{2}\beta^2\Tr_F((\Rop^{(1)})^2)$ and hence the
+exact TT action~\eqref{eq:tt-lag}. (Note that on the $2$-form block of the TT
+mode, the mixed $(0i,jk)$ entries of $\Rop_2^{(1)}$ and $X_{(2)}$ are
+Krein-antisymmetric, so $-\frac{1}{2}\Tr_F(X^2)$ is itself indefinite in the
+$0i$ block, foreshadowing Theorem~\ref{thm:krein}.) Projecting $X$ onto the
+single TT auxiliary mode $\chi$ coupled to $\Box h$ (on-shell
+$\chi = \sqrt{5/2}\,\beta\Box h$) reduces~\eqref{eq:X-expansion} to
+\[
+  \mathcal{L}_{\mathrm{aux}}(h, \chi)
+  = -\frac{3\beta}{2}(\partial h)^2 + \sqrt{\frac{5}{2}}\,\beta\,\chi\Box h - \frac{1}{2}\chi^2
+  = -\frac{3\beta}{2}(\partial h)^2 - \sqrt{\frac{5}{2}}\,\beta\,(\partial h)(\partial\chi) - \frac{1}{2}\chi^2 + \text{t.d.}
+\]
+Its kinetic Hessian in $(\partial h, \partial\chi)$ is
+$K = \begin{psmallmatrix} -3\beta & -\sqrt{5/2}\,\beta \\ -\sqrt{5/2}\,\beta & 0 \end{psmallmatrix}$,
+with $\det K = -\frac{5}{2}\beta^2 < 0$. The linear shift
+$h = \tilde{h} - \frac{1}{3}\sqrt{\frac{5}{2}}\,\chi$ cancels the cross term
+and yields~\eqref{eq:aux-diag}: a healthy massless graviton $\tilde{h}$
+decoupled from a ghost $\chi$ whose mass-squared is
+$m_2^2 = (-1/2)/(5\beta/12) = -6/(5\beta)$ (tachyonic relative to its wrong
+kinetic sign).
+\end{proof}
+
+\begin{remark}[EFT Order Reduction vs.\ UV-Complete Interpretation]\label{rem:eft-scope}
+Because $|m_2| \approx 13.5\,M_P$ and $m_0 \approx 9.5\,M_P$ both sit well above
+the Planck scale under~\eqref{eq:planck-lock} (with $|\beta m_2^2| = 6/5$
+violating $|\beta p^2| \ll 1$), both massive poles lie outside the regime of
+low-energy effective field theory. If~\eqref{eq:bare-action} is treated solely
+as a perturbative EFT restricted to $|\beta p^2| \ll 1$ via order
+reduction~\cite{Simon1990,Donoghue1994}, the ghost pole is truncated away
+(and $m_0 \approx 9.5\,M_P$ is likewise far too heavy for physical Starobinsky
+inflation, which requires $m_0 \sim 10^{-5}\,M_P$). Theorem~\ref{thm:ghost}
+rules out treating the local action---or its auxiliary $G$-field equations---as
+a stable UV-complete classical field theory (Figure~\ref{fig:ghost-ds}(a)).
+\end{remark}
+
+% ============================================================================
+\section{Lorentzian Positivity Breakdown and Krein-Space Obstructions}\label{sec:krein}
+% ============================================================================
+
+In~\cite{Bianconi2025}, $\tG$ is treated as positive-definite so that
+$\ln(\tG\tg^{-1})$ and the modular operator
+$\bm{\Delta}^{1/2} = \tG\tg^{-1}$ (Appendix~C of~\cite{Bianconi2025}) admit a
+positive Hilbert-space and $C^*$-algebra spectral reading. In four-dimensional
+Lorentzian signature $(-,+,+,+)$, however, $\tg$ is indefinite, so
+$\mathbf{N} := \tG\tg^{-1}$ \emph{need not} be Hermitian with respect to any
+positive-definite inner product; it is self-adjoint only with respect to the
+indefinite Krein inner product~\cite{Bognar1974} induced by~$\tg$. Writing
+$\delta\mathbf{G}^\star := \tg^{-1}\delta\mathbf{G}\tg^{-1}$ for the
+contravariant fiber perturbation of $\tG$ at fixed background metric~$\tg$, we
+classify four Lorentzian spectral obstructions.
+
+\begin{theorem}[Lorentzian Krein Obstructions]\label{thm:krein}
+On Minkowski space ($\eta_{\mu\nu} = \operatorname{diag}(-1,1,1,1)$), for
+perturbations $\delta\mathbf{G}$ of the induced metric~$\tG$ at fixed
+background $\tg = \tilde\eta$, the operator $\mathbf{N} := \tG\tilde\eta^{-1}$
+and contraction $\Tr_F(\delta\mathbf{G}\,\delta\mathbf{G}^\star)$ satisfy:
+\begin{enumerate}
+  \item \emph{(Boost-type / Hawking--Ellis type~IV perturbation: complex
+    eigenvalues and negative Krein norm.)} For any $b > 0$, consider the real
+    symmetric $1$-form perturbation $\delta G_{01} = \delta G_{10} = b$ (all
+    other components zero), a boost-type source violating the null energy
+    condition ($\delta G_{\mu\nu} k^\mu k^\nu = -2b < 0$ for
+    $k^\mu = (1,-1,0,0)$). Then $\mathbf{N}_{(1)} = (\eta + \delta G)\eta^{-1}$
+    has spectrum
+    \begin{equation}\label{eq:boost-evals}
+      \operatorname{spec}\!\bigl(\mathbf{N}_{(1)}\bigr) = \{1 + ib,\; 1 - ib,\; 1,\; 1\}
+    \end{equation}
+    for arbitrarily small $b > 0$ (in contrast to a spatial shear
+    $\delta G_{12} = b$, which has real eigenvalues $1 \pm b$), while the
+    quadratic contraction is negative due to $\eta^{00}\eta^{11} = -1$:
+    \begin{equation}\label{eq:krein-neg}
+      \Tr_F\!\bigl(\delta\mathbf{G}\,\delta\mathbf{G}^\star\bigr)
+      = \Tr\bigl(\delta G\,\eta^{-1}\delta G\,\eta^{-1}\bigr)
+      = \delta G_{\mu\nu}\,\delta G^{\nu\mu}
+      = -2b^2 < 0.
+    \end{equation}
+    Nevertheless, $\det\mathbf{N}_{(1)} = 1 + b^2 > 0$ and
+    $\Tr\ln\mathbf{N}_{(1)} = \ln(1 + b^2) \in \R$ stay real and smooth.
+  \item \emph{(Supercritical timelike scalar gradients: logarithmic branch cut.)}
+    For $\partial_\mu\phi = (\dot\phi,0,0,0)$,
+    $\operatorname{spec}(\mathbf{N}_{(1)}) = \{1 - \alpha\dot\phi^2, 1, 1, 1\}$,
+    which hits a logarithmic branch cut whenever $\dot\phi^2 \ge 1/\alpha$.
+  \item \emph{(Null waves: defective Jordan block.)}
+    For a null scalar gradient $\partial_\mu\phi = (\omega, \omega, 0, 0)$
+    ($\omega \neq 0$), $\mathbf{N}_{(1)} - I_4$ is nonzero and nilpotent of
+    index~$2$ ($(\mathbf{N}_{(1)} - I_4)^2 = 0$,
+    $\rank(\mathbf{N}_{(1)} - I_4) = 1$), admitting no diagonal spectral
+    representation (though the matrix logarithm $\ln\mathbf{N}_{(1)} = \mathbf{N}_{(1)} - I_4$
+    remains well-defined with trace~$0$).
+  \item \emph{(Electric-dominated electromagnetic fields.)}
+    In the Appendix~A gauge sector $\alpha\tilde{\mathbf{F}}$ of~\cite{Bianconi2025},
+    the $6\times 6$ $2$-form operator $\tilde{\mathbf{F}}_{(2)} g_{(2)}^{-1}$ has
+    rank~$1$ with unique nonzero eigenvalue
+    $\lambda_{\mathrm{EM}} = F_{\mu\nu}F^{\mu\nu} = 2(\mathbf{B}^2 - \mathbf{E}^2)$,
+    so any electric-dominated field with $\mathbf{E}^2 - \mathbf{B}^2 \ge 1/(2\alpha)$
+    drives $1 + \alpha\lambda_{\mathrm{EM}} \le 0$ into a logarithmic
+    singularity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), on the $(0,1)$ block where $\eta_{(2)} = \operatorname{diag}(-1,1)$
+and $\delta G_{(2)} = \begin{psmallmatrix} 0 & b \\ b & 0 \end{psmallmatrix}$,
+\[
+  \mathbf{N}_{(1)}\big|_{(0,1)}
+  = \begin{pmatrix} -1 & b \\ b & 1 \end{pmatrix}\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}
+  = \begin{pmatrix} 1 & b \\ -b & 1 \end{pmatrix}
+  = I_2 + b J,
+  \qquad J := \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad J^2 = -I_2.
+\]
+Its eigenvalues are $1 \pm ib$ with determinant $1 + b^2 > 0$, while
+$\delta G^\star\big|_{(0,1)} = \eta_{(2)}^{-1}\delta G_{(2)}\eta_{(2)}^{-1}
+= -\delta G_{(2)}$ gives $\delta G\,\delta G^\star = \operatorname{diag}(-b^2, -b^2, 0, 0)$
+and trace $-2b^2$. (By contrast, on the spatial $(1,2)$ block $\eta_{(2)} = I_2$,
+$\delta G_{12} = b$ gives symmetric $\mathbf{N}_{(1)}|_{(1,2)} = \begin{psmallmatrix} 1 & b \\ b & 1 \end{psmallmatrix}$
+with real eigenvalues $1 \pm b$.)
+
+For~(2), $\mathbf{M}_{(1)} = \operatorname{diag}(\dot\phi^2,0,0,0)$ yields
+$\mathbf{N}_{(1)} = \operatorname{diag}(1 - \alpha\dot\phi^2, 1, 1, 1)$.
+For~(3), $\mathbf{M}_{(1)}|_{(0,1)} = \omega^2\begin{psmallmatrix} 1 & 1 \\ 1 & 1 \end{psmallmatrix}$
+yields $(\mathbf{N}_{(1)} - I_4)|_{(0,1)} = \alpha\omega^2\begin{psmallmatrix} -1 & 1 \\ -1 & 1 \end{psmallmatrix}$,
+which has rank~$1$ and squares to zero.
+For~(4), in the ordered-pair basis $A = (\mu < \nu)$,
+$(g_{(2)})_{AA} = \eta_{\mu\mu}\eta_{\nu\nu}$ (absorbing the $1/2$ factor into
+the $6\times 6$ representation) while $(\tilde{\mathbf{F}}_{(2)})_{AB} = 2 F_A F_B$
+has rank~$1$; its sole nonzero eigenvalue equals its trace
+$\sum_{\mu<\nu} 2 F_{\mu\nu}^2 \eta^{\mu\mu}\eta^{\nu\nu}
+= F_{\mu\nu}F^{\mu\nu} = 2(\mathbf{B}^2 - \mathbf{E}^2)$ (with the standard
+factor-$2$ convention $F_{\mu\nu}F^{\mu\nu} = 2(\mathbf{B}^2 - \mathbf{E}^2)$).
+\end{proof}
+
+\begin{remark}[Classical Action Regularity vs.\ Operator-Algebraic Scope]\label{rem:krein-scope}
+Cases~(1) and~(3) do not make the classical action~\eqref{eq:bare-action}
+singular or complex: $\ln(I_2 + bJ) = \frac{1}{2}\ln(1+b^2)I_2 + \arctan(b)J$
+has real trace $\ln(1+b^2)$, and $\ln(I_2 + N) = N$ has trace~$0$. What they
+rule out is interpreting $\mathbf{N} = \tG\tg^{-1}$ as a positive-definite
+density or modular operator on a Hilbert space (the Lorentzian $L^2$ pairing
+$\int\sqrt{-g}(|\phi|^2 + \bar\omega_\mu\omega^\mu + \bar\zeta_{\mu\nu}\zeta^{\mu\nu})\,d^4x$
+is indefinite on timelike $1$-forms and electric $2$-forms, and even in
+Euclidean signature $\Tr(A A^\dagger)$ is a squared Hilbert--Schmidt norm
+rather than a $C^*$-norm). Moreover, even with a positive inner product, the
+pointwise fiber algebra $M_1(\C) \oplus M_4(\C) \oplus M_6(\C)$ is Type~$\mathrm{I}$:
+although $M_4 \cong M_2\otimes M_2$ and $M_6 \cong M_2\otimes M_3$ admit
+algebraic partial traces (and Uhlmann monotonicity gives the data-processing
+inequality under unital completely positive maps on any von~Neumann algebra),
+the fiber algebra carries no canonical, geometrically local tensor
+factorization tied to spacetime regions, unlike the semifinite
+Type~$\mathrm{II}_\infty$/$\mathrm{II}_1$ crossed-product algebras of algebraic
+quantum gravity~\cite{Witten2022,CLPW2023}.
+\end{remark}
+
+% ============================================================================
+\section{Homogeneous FLRW Cosmology and Unstable de~Sitter Saddle}\label{sec:desitter}
+% ============================================================================
+
+On spatially flat Friedmann--Lema\^itre--Robertson--Walker (FLRW) spacetimes
+$ds^2 = -N(t)^2 dt^2 + a(t)^2 d\mathbf{x}^2$ with $H := \dot{a}/(Na)$ and
+$\dot{H} := N^{-1}dH/dt$, the mixed curvature operator $\Rop$ is diagonal in
+the orthonormal coframe with $11$ eigenvalues
+\begin{equation}\label{eq:flrw-evals}
+  \operatorname{spec}(\Rop_{\mathrm{FLRW}})
+  = \Bigl\{
+    \underbrace{12 H^2 + 6\dot{H}}_{\Lambda^0,\ \text{mult.\ } 1},\;
+    \underbrace{3 H^2 + 3\dot{H}}_{\Lambda^1_{t},\ \text{mult.\ } 1},\;
+    \underbrace{3 H^2 + \dot{H}}_{\Lambda^1_{i},\ \text{mult.\ } 3},\;
+    \underbrace{2 H^2 + 2\dot{H}}_{\Lambda^2_{ti},\ \text{mult.\ } 3},\;
+    \underbrace{2 H^2}_{\Lambda^2_{ij},\ \text{mult.\ } 3}
+  \Bigr\}.
+\end{equation}
+Varying the minisuperspace action per comoving volume,
+$\mathcal{S}_{\mathrm{FLRW}} = \ell_P^{-4}\int N a^3 \sum_{r=1}^5 (-m_r\ln(1 - \beta\lambda_r))\,dt$,
+with respect to $N(t)$ and setting $N = 1$ gives the normalized vacuum lapse
+equation $\mathcal{E}^0{}_0 := \frac{1}{2\beta a^3}\mathrm{EL}_N(\ell_P^4\mathcal{S}_{\mathrm{FLRW}}) = 0$,
+whose expansion relative to the Einstein--Hilbert term is
+\begin{align}
+  \mathcal{E}^0{}_0
+  &= 9 H^2 + 15\beta\!\left(6 H^2\dot{H} + 2 H\ddot{H} - \dot{H}^2\right) \nonumber \\
+  &\quad + \beta^2\!\left(-157 H^6 + 1476 H^4\dot{H} + 492 H^3\ddot{H}
+         + 651 H^2\dot{H}^2 + 270 H\dot{H}\ddot{H} - 90\dot{H}^3\right)
+         + O(\beta^3). \label{eq:friedmann-exp}
+\end{align}
+Because $C_{\mu\nu\rho\sigma} = 0$ on FLRW, the relative $O(\beta)$ term
+reproduces Starobinsky's $3\beta R + \frac{5}{6}\beta^2 R^2$
+equation~\cite{Starobinsky1980}. Meanwhile, in vacuum,
+$\tGcal = (\tI_{11} - \beta\Rop)^{-1}$ fixes the auxiliary-field cosmological
+term $\Lambda_{\Gcal}$ of~\eqref{eq:gfield-action} to
+\begin{equation}\label{eq:lambdaG-run}
+  \Lambda_{\Gcal}(H, \dot{H})
+  = \frac{1}{2\beta}\sum_{r=1}^5 m_r\!\left[\frac{1}{1-\beta\lambda_r} - 1 + \ln(1-\beta\lambda_r)\right]
+  = \beta\!\left(51 H^4 + 51 H^2\dot{H} + 15\dot{H}^2\right) + O(\beta^2).
+\end{equation}
+Evaluated at present-day Hubble scale ($H_0\sqrt{G_N} \approx 1.2\times 10^{-61}$,
+$\dot{H} = 0$) under~\eqref{eq:planck-lock} ($\beta = G_N/(48\pi)$),
+\[
+  \frac{\Lambda_{\Gcal}}{3 H_0^2}\bigg|_{\dot{H}=0}
+  = 17\beta H_0^2 + O(\beta^2 H_0^4)
+  = \frac{17}{48\pi}\,G_N H_0^2 + \cdots
+  \approx 1.62 \times 10^{-123},
+\]
+falling roughly $123$ orders of magnitude short of observed dark energy
+($\Omega_\Lambda \approx 0.69$). Even in pure vacuum de~Sitter, as we now show,
+$\Lambda_{\Gcal}$ does not equal the effective cosmological constant
+$\Lambda_{\mathrm{eff}} = 3H_*^2$.
+
+\begin{theorem}[de~Sitter Fixed Point and Its Instability]\label{thm:desitter}
+Parameterize constant-curvature vacuum spacetimes
+$R_{\mu\nu\rho\sigma} = (x/\beta)(g_{\mu\rho}g_{\nu\sigma} - g_{\mu\sigma}g_{\nu\rho})$
+by $x := \beta H^2$ ($x > 0$ de~Sitter, $x < 0$ anti-de~Sitter) on the regular
+logarithmic domain $x < 1/12$, with
+\begin{equation}\label{eq:L-dS}
+  L(x) := -\ln(1 - 12x) - 4\ln(1 - 3x) - 6\ln(1 - 2x).
+\end{equation}
+\begin{enumerate}
+  \item \emph{(Vacuum fixed-point equation.)} A maximally symmetric spacetime of
+    curvature parameter $x < 1/12$ solves the full nonlinear vacuum field
+    equations of~\eqref{eq:bare-action} if and only if
+    \begin{equation}\label{eq:F-dS}
+      F(x) := x L'(x) - 2 L(x)
+      = \frac{12x}{1 - 12x} + \frac{12x}{1 - 3x} + \frac{12x}{1 - 2x}
+        + 2\ln(1 - 12x) + 8\ln(1 - 3x) + 12\ln(1 - 2x) = 0.
+    \end{equation}
+  \item \emph{(No AdS root and unique super-Planckian dS root.)}
+    Equation~\eqref{eq:F-dS} admits no negative (AdS) root on $(-\infty, 0)$
+    and a unique nonzero positive (dS) root on $(0, 1/12)$:
+    \begin{equation}\label{eq:xstar-val}
+      x_* = \beta H_*^2 = 0.07023363800758448\dots \qquad (12 x_* \approx 0.8428).
+    \end{equation}
+    Under~\eqref{eq:planck-lock} ($G_N = 48\pi\beta$), this fixed point sits
+    above the Planck cutoff,
+    \[
+      G_N H_*^2 = 48\pi x_* \approx 10.591,
+      \qquad H_* \approx 3.25\,M_P,
+    \]
+    with $\beta\Lambda_{\mathrm{eff}} = 3 x_* \approx 0.2107$ differing by a
+    factor of nearly~$9$ from $\beta\Lambda_{\Gcal}(x_*) \approx 1.8524$.
+  \item \emph{(Homogeneous linear instability.)}
+    Linearizing the full nonlinear vacuum lapse constraint around
+    $H(t) = H_* + \delta H(t)$ with $\delta H(t) \propto e^{st}$ and
+    $y := s/H_*$ yields
+    \begin{equation}\label{eq:dS-stab}
+      y^2 + 3y + z_* = 0,
+      \qquad
+      z_* := \frac{L'(x_*) - x_* L''(x_*)}{x_* Q(x_*)} \approx -2.9588,
+    \end{equation}
+    where $Q(x) := \frac{36}{(1-12x)^2} + \frac{12}{(1-3x)^2} + \frac{12}{(1-2x)^2}$.
+    Hence $x_*$ is a dynamically unstable saddle with exponents ($s_+ + s_- = -3H_*$)
+    \begin{equation}\label{eq:dS-exponents}
+      \frac{s_+}{H_*} \approx +0.7823 > 0,
+      \qquad
+      \frac{s_-}{H_*} \approx -3.7823 < 0.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), on any maximally symmetric $4$-manifold (de~Sitter for $x > 0$ or
+anti-de~Sitter for $x < 0$), the $11$ eigenvalues of $\beta\Rop$ are $12x$
+(multiplicity~$1$), $3x$ (multiplicity~$4$), and $2x$ (multiplicity~$6$), so
+$\mathcal{L}_{\mathrm{vac}} = L(x)$. Under a constant rescaling
+$g_{\mu\nu} \mapsto \lambda g_{\mu\nu}$ ($\lambda > 0$), $\sqrt{-g} \mapsto \lambda^2\sqrt{-g}$
+while every mixed curvature eigenvalue scales as $x \mapsto \lambda^{-1} x$.
+By maximal symmetry, the covariant field equation
+$\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{vac}})/\delta g^{\mu\nu} = 0$ is
+proportional to $g_{\mu\nu}$ and therefore equivalent to its trace, i.e.\
+stationarity under constant rescalings:
+\[
+  \left.\frac{d}{d\lambda}\right|_{\lambda=1}\!\bigl(\lambda^2 L(\lambda^{-1}x)\bigr)
+  = 2 L(x) - x L'(x) = -F(x) = 0,
+\]
+proving~\eqref{eq:F-dS} uniformly for both $x > 0$ and $x < 0$.
+
+For~(2), expanding $L(x) = \sum_{k=1}^\infty c_k x^k$ on $|x| < 1/12$ with
+$c_k := (12^k + 4\cdot 3^k + 6\cdot 2^k)/k > 0$ ($c_1 = 36$) gives
+\[
+  \frac{F(x)}{x} = -36 + \sum_{k=3}^\infty (k - 2) c_k x^{k-1}.
+\]
+Because $(k-2)c_k > 0$ for every $k \ge 3$, $F(x)/x$ increases strictly on
+$(0, 1/12)$ from $-36$ as $x \to 0^+$ to $+\infty$ as $x \to (1/12)^-$, giving
+a unique positive root $x_*$ (computed to $50$ digits in the companion script,
+truncated in~\eqref{eq:xstar-val}; Figure~\ref{fig:ghost-ds}(b)). For $x = -u < 0$
+($u > 0$), $F(-u) = g(12u) + 4g(3u) + 6g(2u)$ with
+$g(y) := 2\ln(1 + y) - y/(1 + y)$. Since $g(0) = 0$ and
+$g'(y) = (1 + 2y)/(1 + y)^2 > 0$ for all $y > 0$, we have $F(-u) > 0$ for all
+$u > 0$, ruling out any AdS root.
+
+For~(3), write the FLRW Lagrangian density as
+\[
+  \ell(H, \dot{H}) := \sum_{r=1}^5 \bigl(-m_r\ln(1 - \beta(a_r H^2 + b_r\dot{H}))\bigr),
+\]
+where $(a_r, b_r, m_r) \in \{(12,6,1), (3,3,1), (3,1,3), (2,2,3), (2,0,3)\}$.
+From $H = \dot{a}/(Na)$ and
+$\dot{H} = (\ddot{a}/a - \dot{a}^2/a^2)/N^2 - \dot{a}\dot{N}/(N^3 a)$, we have
+at $N = 1, \dot{N} = 0$: $\partial H/\partial N = -H$,
+$\partial H/\partial\dot{N} = 0$, $\partial\dot{H}/\partial N = -2\dot{H}$, and
+$\partial\dot{H}/\partial\dot{N} = -H$. Hence the lapse equation
+$\mathcal{E}_{\mathrm{lapse}} := a^{-3}[\partial(Na^3\ell)/\partial N - \frac{d}{dt}\partial(Na^3\ell)/\partial\dot{N}]\big|_{N=1} = 0$
+evaluates to
+\[
+  \mathcal{E}_{\mathrm{lapse}}
+  = \ell - H\ell_H - 2\dot{H}\ell_{\dot{H}} + \frac{1}{a^3}\frac{d}{dt}\bigl(a^3 H\ell_{\dot{H}}\bigr)
+  = \ell - H\ell_H + 3H^2\ell_{\dot{H}} - \dot{H}\ell_{\dot{H}}
+    + H\dot{H}\ell_{H\dot{H}} + H\ddot{H}\ell_{\dot{H}\dot{H}} = 0.
+\]
+Linearizing around $H = H_* + \delta H$ ($\dot{H} = \delta\dot{H}$,
+$\ddot{H} = \delta\ddot{H}$):
+\begin{itemize}
+  \item the coefficient of $\delta\ddot{H}$ is
+    $H_*\ell_{\dot{H}\dot{H}}(H_*, 0) = \beta^2 H_* \sum_r m_r b_r^2/(1 - a_r x_*)^2 = \beta^2 H_* Q(x_*)$;
+  \item differentiating $\ell - H\ell_H + 3H^2\ell_{\dot{H}} - \dot{H}\ell_{\dot{H}} + H\dot{H}\ell_{H\dot{H}}$
+    with respect to $\dot{H}$ at $\dot{H} = 0$ gives
+    $(\ell_{\dot{H}} - H_*\ell_{H\dot{H}}) + 3H_*^2\ell_{\dot{H}\dot{H}} - \ell_{\dot{H}} + H_*\ell_{H\dot{H}}
+    = 3H_*[\beta^2 H_* Q(x_*)]$, where both $\ell_{\dot{H}}$ and $H_*\ell_{H\dot{H}}$
+    cancel;
+  \item for the $\delta H$ coefficient, note that on each of the three
+    eigenvalue blocks ($a_r = 12, 3, 2$) the multiplicity-weighted sum of $b_r$
+    is $6$, half of the corresponding sum of $a_r$ ($12$), so
+    $H^2\ell_{\dot{H}}(H, 0) = \frac{1}{2}x L'(x)$ and
+    $\mathcal{E}_{\mathrm{lapse}}(H, 0, 0) = L(x) - 2x L'(x) + \frac{3}{2}x L'(x) = -\frac{1}{2}F(\beta H^2)$;
+    differentiating with respect to~$H$ at $H_*$ yields
+    $-\beta H_* F'(x_*) = \beta H_*[L'(x_*) - x_* L''(x_*)]$
+    (equivalently, $\sum m_r a_r b_r/(1 - a_r x)^2 = \frac{1}{2}L''(x)$).
+\end{itemize}
+Dividing by $\beta H_*^3 x_* Q(x_*) > 0$ and setting $\delta H \propto e^{y H_* t}$
+produces~\eqref{eq:dS-stab}. Since $z_* \approx -2.9588 < 0$, the roots are
+real with opposite signs~\eqref{eq:dS-exponents} (Figure~\ref{fig:ghost-ds}(c)).
+Note that in $R + R^2$ inflationary models, a de~Sitter instability provides an
+exit from inflation; here, however, the fixed point sits above $M_P$ and $84\%$
+of the way to the logarithmic branch cut, outside the semiclassical regime.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_ghost_krein_and_desitter.pdf}
+\caption{\textbf{Linearized poles, de~Sitter fixed point, and saddle instability.}
+\textbf{(a)}~Massive dispersion factors $5\beta p^2 - 6$ (spin-$2$ TT ghost at
+$|m_2| \approx 13.5\,M_P$) and $5\beta p^2 + 3$ (spin-$0$ scalaron at
+$m_0 \approx 9.5\,M_P$) around Minkowski space (Theorem~\ref{thm:ghost}).
+\textbf{(b)}~Vacuum fixed-point function $F(x) = x L'(x) - 2L(x)$
+(Theorem~\ref{thm:desitter}), positive for all AdS $x < 0$ and crossing zero
+uniquely at $x_* \approx 0.07023$ before the branch singularity $x = 1/12$.
+\textbf{(c)}~Linearized FLRW perturbation modes around $x_*$ showing the
+growing saddle mode $e^{+0.7823 H_* t}$ and decaying mode $e^{-3.7823 H_* t}$.}
+\label{fig:ghost-ds}
+\end{figure}
+
+% ============================================================================
+\section{Perturbative \texorpdfstring{$O(\beta^2)$}{Second-Order} Schwarzschild Black-Hole Solution}\label{sec:bh}
+% ============================================================================
+
+Consider static, spherically symmetric vacuum spacetimes
+\begin{equation}\label{eq:sph-metric}
+  ds^2 = -e^{2\Phi(r)}\!\left(1 - \frac{2m(r)}{r}\right)dt^2
+         + \left(1 - \frac{2m(r)}{r}\right)^{-1}dr^2
+         + r^2\bigl(d\theta^2 + \sin^2\theta\,d\phi^2\bigr).
+\end{equation}
+On Schwarzschild ($m(r) = M$, $\Phi(r) = 0$, $f_S(r) := 1 - 2M/r$), $R = 0$
+and $R_{\mu\nu} = 0$, so $\Rop_0 = 0$ and $\Rop_1 = 0$ (hence
+$\Tr_F(\Rop^k) = \Tr_{\Lambda^2}(\Rop_2^k)$ for every $k \ge 1$). The six
+eigenvalues of $\Rop_2$ are twice the sectional curvatures: $4M/r^3$ with
+multiplicity~$2$ on the $\{tr, \theta\phi\}$ planes, and $-2M/r^3$ with
+multiplicity~$4$ on the $\{t\theta, t\phi, r\theta, r\phi\}$ planes. Thus
+\[
+  \operatorname{spec}\bigl(I_6 - \beta\Rop_2[\mathrm{Schw}]\bigr)
+  = \left\{1 - \frac{4\beta M}{r^3}\ (\text{mult.\ } 2),\;\;
+           1 + \frac{2\beta M}{r^3}\ (\text{mult.\ } 4)\right\}.
+\]
+The doubly degenerate eigenvalue $1 - 4\beta M/r^3$ vanishes at
+$r_{\mathrm{crit}} := (4\beta M)^{1/3}$. Under the Planck
+lock~\eqref{eq:planck-lock} ($\beta = G_N/(48\pi) = \ell_P^2/(48\pi)$), for a
+solar-mass black hole ($G_N M_\odot/c^2 \approx 1.477\,\mathrm{km}$) this sits
+at $r_{\mathrm{crit}} \approx 2.17 \times 10^{-23}\,\mathrm{m} \approx 1.34 \times 10^{12}\,\ell_P$
+(smaller by $(48\pi)^{-1/3} \approx 0.188$ than the naive $\beta = \ell_P^2$
+estimate). Evaluating the Kretschmann scalar $K_{\mathrm{Schw}}(r) = 48 M^2/r^6$
+at $r_{\mathrm{crit}}$ gives
+\[
+  K_{\mathrm{Schw}}(r_{\mathrm{crit}}) = \frac{3}{\beta^2}
+  \qquad\bigl(K_{\mathrm{Schw}}(r_{\mathrm{crit}})^{1/4} \approx 16.2\,M_P\bigr),
+\]
+so $r_{\mathrm{crit}}$ lies deep in the super-Planckian regime. Because
+Schwarzschild is itself off-shell at relative $O(\beta^2)$, $r_{\mathrm{crit}}$
+is only an off-shell diagnostic of evaluating~\eqref{eq:bare-action} on the
+unperturbed metric.
+
+\begin{theorem}[Perturbative $O(\beta^2)$ Black-Hole Metric, Horizon Shift, and Hawking Temperature]\label{thm:bh}
+Consider the normalized vacuum field equations $E^\mu{}_\nu = 0$
+of~\eqref{eq:norm-eom} expanded in powers of $\beta$ relative to the
+Einstein--Hilbert term.
+\begin{enumerate}
+  \item \emph{(Bach-flatness at relative $O(\beta)$ and cubic-Riemann residual
+    at relative $O(\beta^2)$.)} Exact Schwarzschild solves $E^\mu{}_\nu = 0$ at
+    relative $O(\beta^0)$ and $O(\beta^1)$, but fails at relative $O(\beta^2)$
+    (from the $O(\beta^3)$ cubic Riemann invariant
+    $\frac{\beta^3}{3}\Tr_F(\Rop^3) = \frac{32\beta^3 M^3}{r^9}$) with residuals
+    \begin{equation}\label{eq:schw-res}
+      E^t{}_t = \frac{8\beta^2 M^2(45r - 98M)}{r^9} + O(\beta^3),\;\;
+      E^r{}_r = \frac{8\beta^2 M^2(-9r + 10M)}{r^9} + O(\beta^3),\;\;
+      E^\theta{}_\theta = \frac{8\beta^2 M^2(27r - 62M)}{r^9} + O(\beta^3).
+    \end{equation}
+  \item \emph{(Closed-form perturbative metric.)} On the analytic perturbative
+    branch in $\beta/M^2 \ll 1$ with fixed asymptotic ADM mass $M$ and
+    $\Phi(\infty) = 0$ (excluding non-perturbative decaying Yukawa modes
+    $\sim e^{-m_0 r}/r$), the unique static spherical solution to relative
+    $O(\beta^2)$ in~\eqref{eq:sph-metric} is
+    \begin{equation}\label{eq:bh-sol}
+      m(r) = M + \frac{\beta^2 M^2(196 M - 108 r)}{9 r^6} + O(\beta^3),
+      \qquad
+      \Phi(r) = -\frac{12\beta^2 M^2}{r^6} + O(\beta^3),
+    \end{equation}
+    which breaks $g_{tt}g_{rr} = -1$, is regular at and outside the horizon
+    $r \ge 2M$, and satisfies both independent radial field equations together
+    with the $(\theta,\theta)$ component via the Bianchi identity.
+  \item \emph{(Horizon shrinkage and Hawking temperature shift.)}
+    The event horizon $r_H = 2m(r_H)$ and surface gravity
+    $\kappa = \frac{1}{2}e^{\Phi(r_H)}\left.\frac{d}{dr}(1 - 2m/r)\right|_{r_H}$
+    shift at relative $O(\beta^2)$ by
+    \begin{equation}\label{eq:bh-thermo}
+      \delta r_H = -\frac{5\beta^2}{72 M^3},
+      \qquad
+      \frac{\delta T_H}{T_H} = +\frac{\beta^2}{72 M^4}.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), at relative $O(\beta^0)$ the field equation is $3 G^\mu{}_\nu = 0$.
+At relative $O(\beta^1)$, the $O(\beta^2)$ Lagrangian~\eqref{eq:quad-expansion}
+is $\frac{5}{4}\beta^2 C^2 + \frac{5}{6}\beta^2 R^2 - \frac{3}{4}\beta^2\GGB$:
+$\GGB$ is topological in $4\mathrm{D}$, variations of $R^2$ vanish on $R = 0$,
+and variations of $C^2$ give the Bach tensor, which vanishes on every Einstein
+space. At relative $O(\beta^2)$, evaluating the Euler--Lagrange variations of
+$\mathcal{L}_{(3)} = \frac{1}{3}\beta^3\Tr_F(\Rop^3)$ on
+$ds^2 = -A(r)dt^2 + B(r)dr^2 + C(r)d\Omega^2$ (whose sectional curvatures are
+$\lambda_{01} = (-2ABA'' + AA'B' + BA'^2)/(2A^2 B^2)$,
+$\lambda_{02} = -A'C'/(2ABC)$,
+$\lambda_{12} = (-2BCC'' + BC'^2 + CB'C')/(2B^2 C^2)$, and
+$\lambda_{23} = 2/C - C'^2/(2BC^2)$, with $1$-form eigenvalues
+$\frac{1}{2}(\lambda_{01}+2\lambda_{02})$, $\frac{1}{2}(\lambda_{01}+2\lambda_{12})$,
+and $\frac{1}{2}(\lambda_{02}+\lambda_{12}+\lambda_{23})$ with multiplicity~$2$)
+at $A = f_S$, $B = f_S^{-1}$, $C = r^2$ produces~\eqref{eq:schw-res}
+(verified symbolically from the full Riemann tensor in the companion script).
+
+For~(2), writing $m(r) = M + \beta^2\,\delta m(r)$ and
+$\Phi(r) = \beta^2\,\delta\Phi(r)$, the linearized Einstein tensor around
+Schwarzschild is $\delta G^t{}_t = -2\delta m'/r^2$ and
+$\delta G^r{}_r = -2\delta m'/r^2 + 2 f_S \delta\Phi'/r$. With
+$E^\mu{}_\nu = \beta^2 E_{(2)}^\mu{}_\nu + O(\beta^3)$, solving
+$3\,\delta G^\mu{}_\nu + E_{(2)}^\mu{}_\nu = 0$ gives
+\[
+  \delta m'(r) = \frac{r^2}{6} E_{(2)}^t{}_t = \frac{60 M^2}{r^6} - \frac{392 M^3}{3 r^7}
+  \quad\Longrightarrow\quad
+  \delta m(r) = \frac{M^2(196 M - 108 r)}{9 r^6}
+\]
+for $\delta m(\infty) = 0$. Subtracting the $(t,t)$ residual from $(r,r)$ gives
+\[
+  E_{(2)}^r{}_r - E_{(2)}^t{}_t
+  = \frac{8 M^2(-54 r + 108 M)}{r^9}
+  = -\frac{432 M^2}{r^8}\,f_S(r).
+\]
+The factor $f_S(r) = 1 - 2M/r$ cancels in
+$\delta\Phi'(r) = -\frac{r}{6 f_S(r)}(E_{(2)}^r{}_r - E_{(2)}^t{}_t) = +72 M^2/r^7$,
+as expected for any smooth static perturbation at a Killing horizon
+($E^r{}_r - E^t{}_t \propto f_S$), yielding $\delta\Phi(r) = -12 M^2/r^6$ with
+$\delta\Phi(\infty) = 0$ (Figure~\ref{fig:bh-parity}(a)). The $(\theta,\theta)$
+equation $3\,\delta G^\theta{}_\theta + E_{(2)}^\theta{}_\theta = 0$ holds
+automatically by the contracted Bianchi identity $\nabla_\mu E^\mu{}_r = 0$.
+
+For~(3), expanding $r_H = 2M + 2\beta^2\delta m(2M) + O(\beta^3)$ gives
+$\delta r_H = 2\beta^2 \cdot \frac{-20 M^3}{9\cdot 64 M^6} = -\frac{5\beta^2}{72 M^3}$.
+Setting $F(r) := 1 - 2m(r)/r = f_S(r) + \beta^2\delta F(r)$ with
+$\delta F(r) = -2\delta m(r)/r$, at $r_0 = 2M$ we have $f_S'(r_0) = 1/(2M)$ and
+$f_S''(r_0) = -1/(2M^2)$, so
+\[
+  \frac{\delta T_H}{T_H} = \frac{\delta\kappa}{\kappa_0}
+  = \beta^2\delta\Phi(r_0) + \frac{\beta^2\delta F'(r_0) + f_S''(r_0)\,\delta r_H}{f_S'(r_0)}.
+\]
+From $\delta\Phi(2M) = -3/(16 M^4) = -27/(144 M^4)$,
+$\delta m(2M) = -5/(144 M^3)$, and $\delta m'(2M) = -1/(12 M^4)$, we obtain
+$\delta F'(2M)/f_S'(2M) = 2M(-2\delta m'(2M)/(2M) + 2\delta m(2M)/(4M^2)) = 19/(144 M^4)$
+and $f_S''(2M)\delta r_H / f_S'(2M) = -\delta r_H/M = +10\beta^2/(144 M^4)$.
+Summing $(-27 + 19 + 10)/144 = +2/144 = +1/72$ yields~\eqref{eq:bh-thermo}.
+\end{proof}
+
+\begin{remark}[Nonanalytic Modes, Higher-Derivative Comparison, and Schwarzschild--de~Sitter]\label{rem:bh-branch}
+Equation~\eqref{eq:bh-sol} is the perturbative EFT branch in $\beta/M^2 \ll 1$,
+analogous to leading cubic-curvature black-hole corrections studied in
+higher-derivative gravity~\cite{BuenoCano2016,CanoRuiperez2019}. In the full
+fourth-derivative theory, the massive poles of Theorem~\ref{thm:ghost} also
+admit non-perturbative homogeneous branches---both decaying Yukawa scalar hair
+$\sim e^{-m_0 r}/r$ (compare~\cite{LuPerkinsPopeStelle2015} for non-Schwarzschild
+black holes in quadratic gravity) and oscillatory tachyonic spin-$2$ modes
+$\sim \cos(\sqrt{6/(5\beta)}\,r)/r$. Separately, while static de~Sitter
+($M = 0$, $f = 1 - H_*^2 r^2$) satisfies the full nonlinear spherical equations
+at $x_*$, numerical evaluation in our companion script shows that exact
+Schwarzschild--de~Sitter ($f = 1 - 2M/r - H_*^2 r^2$, $M > 0$) leaves a
+nonzero residual.
+\end{remark}
+
+% ============================================================================
+\section{Vanishing Linear Variation and the Relative-Entropy Dichotomy}\label{sec:parity}
+% ============================================================================
+
+The bare vacuum action~\eqref{eq:bare-action} generates the Einstein--Hilbert
+term $+3\beta R$ from the matrix logarithm $-\ln\det(\tI_{11} - \beta\Rop)$,
+whereas genuine nonnegative relative entropies and decoupled Schur complements
+have vanishing first derivative at flat space. The following theorem makes this
+dichotomy precise for any smooth positive-definite family
+$Q(\beta) = I_n - \beta\Rop + O(\beta^2)$ (and hence for the vacuum continuum
+action~\eqref{eq:bare-action}).
+
+\begin{theorem}[Vanishing Linear Term and Normalization Dichotomy]\label{thm:parity}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Decoupled Schur mixing has no linear term.)}
+    Let $M(k) = \begin{psmallmatrix} A(k) & B(k) \\ B(k)^\dagger & C(k) \end{psmallmatrix} > 0$
+    be a smooth family of positive-definite Hermitian block operators
+    (with $X(k)$ trace-class in infinite dimensions) decoupled at $k = 0$
+    ($B(0) = 0$, $A(0), C(0) > 0$). Setting
+    $X(k) := A(k)^{-1/2} B(k) C(k)^{-1} B(k)^\dagger A(k)^{-1/2}$, the
+    Schur-mixing contribution to $-\ln\det M(k)$ satisfies
+    \begin{equation}\label{eq:schur-quad}
+      S_{\mathrm{mix}}(k) := -\ln\det\!\bigl(I - X(k)\bigr)
+      = \Tr\!\bigl(A(0)^{-1} B'(0) C(0)^{-1} B'(0)^\dagger\bigr)\,k^2 + O(k^3),
+    \end{equation}
+    which is nonnegative and at least second order in~$k$, with
+    $S_{\mathrm{mix}}'(0) = 0$. (Note that $S_{\mathrm{mix}}(k)$ is even in~$k$
+    when $B(k)$ is linear in~$k$, but not for general $B(k)$ such as $k + k^2$.)
+  \item \emph{(Relative-entropy normalization dichotomy.)}
+    For any smooth $n \times n$ positive-definite family
+    $Q(\beta) = I_n - \beta\Rop + O(\beta^2)$ with $Q(0) = I_n$:
+    \begin{itemize}
+      \item the unnormalized log-determinant $\mathcal{L}(Q) = -\ln\det Q$ obeys
+        unnormalized Klein's inequality $-\ln\det Q \ge \Tr(I_n - Q)$
+        (e.g.\ $\mathcal{L}(c I_n) = -n\ln c \ge n(1 - c)$ for $c > 0$), yet is
+        unbounded below as $c \to +\infty$ and retains its linear term
+        $+\beta\Tr\Rop$ only because the trace correction is omitted;
+      \item installing either the Bregman trace correction
+        $D_{\mathrm{ext}}(I_n \| Q) := -\ln\det Q + \Tr Q - n \ge 0$ or trace
+        normalization
+        $D(I_n/n \| Q/\Tr Q) := -\frac{1}{n}\ln\det Q + \ln(\Tr Q/n) \ge 0$
+        places a smooth minimum at $Q = I_n$ (for $D$, along the entire ray
+        $Q \propto I_n$), forcing $\left.\frac{d}{d\beta}\right|_{\beta=0} = 0$
+        and eliminating the linear Einstein--Hilbert term ($O(\beta^2)$ leading
+        order; on maximally symmetric backgrounds where $\Rop \propto I_n$, even
+        the $O(\beta^2)$ variance term in $D$ vanishes).
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\det M = \det(A)\det(C)\det(I - X)$ and $B(k) = B'(0)k + O(k^2)$ give
+\[
+  X(k) = A(0)^{-1/2}B'(0)C(0)^{-1}B'(0)^\dagger A(0)^{-1/2}\,k^2 + O(k^3) \ge 0.
+\]
+Expanding $-\ln\det(I - X) = \Tr X + \frac{1}{2}\Tr(X^2) + \cdots$ and using
+trace cyclicity gives~\eqref{eq:schur-quad}.
+
+For~(2), applying $-\ln\lambda \ge 1 - \lambda$ ($\lambda > 0$) to the
+eigenvalues $\lambda_j$ of~$Q$ yields $-\ln\det Q \ge \Tr(I_n - Q)$, while
+$-\ln\det(c I_n) = -n\ln c \to -\infty$ as $c \to +\infty$. Expanding
+$\lambda_j = 1 - \beta r_j + O(\beta^2)$ gives
+$D_{\mathrm{ext}}(I_n \| Q) = \sum_j(\lambda_j - 1 - \ln\lambda_j) = \frac{1}{2}\beta^2\Tr(\Rop^2) + O(\beta^3) \ge 0$
+and
+$D(I_n/n \| Q/\Tr Q) = \frac{1}{2n}\beta^2[\Tr(\Rop^2) - \frac{1}{n}(\Tr\Rop)^2] + O(\beta^3) \ge 0$.
+Both vanish quadratically at $\beta = 0$, killing the linear variation
+(Figure~\ref{fig:bh-parity}(b)).
+\end{proof}
+
+\begin{remark}[One-Sided Existence Away from Equality $\rho = \sigma$]\label{rem:q2-escape}
+The vanishing first variation in Theorem~\ref{thm:parity}(2) occurs at
+equality $\rho = \sigma$. On a one-sided open domain $R > 2\Lambda_0$ (for any
+$a > 0$, $\Lambda_0 \in \R$), inserting $f(R) := a(R - 2\Lambda_0) > 0$ into the
+$2\times 2$ diagonal density matrices $\rho := \frac{1}{2}I_2$ and
+$\sigma(R) := \operatorname{diag}(q(R), 1 - q(R))$ with
+$q(R) := \frac{1}{2}(1 - \sqrt{1 - e^{-2f(R)}}) \in (0, 1/2)$ satisfies
+$4q(1 - q) = e^{-2f(R)}$ and therefore
+$D(\rho \| \sigma(R)) = -\frac{1}{2}\ln(4q(1-q)) = a(R - 2\Lambda_0)$.
+Because $\sigma(R)$ is constructed by hand to invert the logarithm and
+Minkowski/Schwarzschild ($R = 0$) sit on the domain boundary when
+$\Lambda_0 = 0$, this is purely a mathematical note delimiting where the
+obstruction acts, not a derivation of general relativity.
+\end{remark}
+
+\begin{remark}[Relation to Araki--Umegaki Relative Entropy and Entanglement Equilibrium]\label{rem:araki-jacobson}
+For faithful quantum states~\cite{Umegaki1962,Araki1976},
+$D(\rho\|\sigma) = \Delta\langle K_\sigma\rangle - \Delta S_{\mathrm{EE}}$
+with modular Hamiltonian $K_\sigma = -\ln\sigma$. Vanishing first variation
+$\delta D = 0$ at $\rho = \sigma$ is precisely the entanglement first law
+$\delta S_{\mathrm{EE}} = \delta\langle K_\sigma\rangle$. In Jacobson's
+entanglement equilibrium~\cite{Jacobson2016}, Einstein's equation follows by
+pairing this first law in small geodesic balls of radius~$\ell$ with the
+fixed-volume area deficit
+$\delta A|_V = -\frac{4\pi\ell^4}{15}G_{\mu\nu}u^\mu u^\nu$ and the equilibrium
+postulate $\eta\,\delta A|_V + \delta S_{\mathrm{EE}} = 0$ (extended to
+higher-curvature gravity via Wald entropy~\cite{Wald1993} and generalized
+volume in~\cite{BuenoMinSperanzaVisser2017}).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_black_hole_and_parity_wall.pdf}
+\caption{\textbf{Perturbed Schwarzschild metric, normalization dichotomy, and
+Planck-cutoff unification.}
+\textbf{(a)}~Dimensionless relative $O(\beta^2)$ metric shifts $\delta m(r)$
+and $\Phi(r)$ (Theorem~\ref{thm:bh}), shrinking the horizon and raising the
+Hawking temperature.
+\textbf{(b)}~Unnormalized $-\ln\det Q(k)$ on the constant-curvature $11$-state
+fiber (slope $+36$ from $12 + 4\cdot 3 + 6\cdot 2$) versus trace-corrected
+$D_{\mathrm{ext}}(I_{11}\|Q)$ and the explicit $2\times 2$ block Schur mixing
+$-\ln(1 - (18k)^2)$ (Theorem~\ref{thm:parity}), both having zero slope at
+$k = 0$.
+\textbf{(c)}~All four characteristic scales of~\eqref{eq:bare-action} under
+$G_N = 48\pi\beta$: $H_* \approx 3.25\,M_P$, $m_0 \approx 9.51\,M_P$,
+$|m_2| \approx 13.45\,M_P$, and $K_{\mathrm{crit}}^{1/4} \approx 16.16\,M_P$
+all lie above $M_P$ ($\beta\mathcal{R} \sim 1$).}
+\label{fig:bh-parity}
+\end{figure}
+
+% ============================================================================
+\section{Discussion}\label{sec:discussion}
+% ============================================================================
+
+Our analysis yields a coherent picture of the four-dimensional logarithmic
+entropic gravity action~\cite{Bianconi2025}. Its variational formulation is
+internally consistent across all three exterior-form sectors
+(Appendix~\ref{app:variational}), agrees with Starobinsky's $R + R^2$ cosmology
+at relative $O(\beta)$, and preserves Schwarzschild through relative $O(\beta)$
+by $4\mathrm{D}$ Bach-flatness while admitting the closed-form perturbative
+black hole~\eqref{eq:bh-sol} at relative $O(\beta^2)$.
+
+At the same time, Theorems~\ref{thm:ghost}--\ref{thm:parity} identify four
+structural obstructions to reading~\eqref{eq:bare-action} as a UV-complete
+classical or quantum-informational theory of gravity:
+\begin{enumerate}
+  \item \emph{Spin-$2$ Ostrogradsky ghost (Theorem~\ref{thm:ghost}):} around
+    Minkowski space, the full matrix logarithm reduces at quadratic order to
+    $3\beta R + \frac{5}{4}\beta^2 C^2 + \frac{5}{6}\beta^2 R^2$, locking a
+    tachyonic spin-$2$ ghost at $m_2^2 = -6/(5\beta)$ ($|m_2| \approx 13.5\,M_P$)
+    that persists in the auxiliary $G$-field formulation and cannot be traded
+    away by sign reversal without making the scalaron tachyonic.
+  \item \emph{Lorentzian Krein geometry (Theorem~\ref{thm:krein}):} in
+    signature $(-,+,+,+)$, $\tG\tg^{-1}$ is Krein-self-adjoint rather than
+    positive-definite, yielding complex eigenvalues $1 \pm ib$ for boost-type
+    perturbations, nilpotent Jordan blocks for null waves, and logarithmic
+    branch cuts for supercritical timelike or electric fields.
+  \item \emph{Super-Planckian unstable de~Sitter saddle (Theorem~\ref{thm:desitter}):}
+    the unique vacuum de~Sitter root lies at $H_* \approx 3.25\,M_P$
+    ($12\beta H_*^2 = 0.843$, near the branch singularity) with unstable rate
+    $s_+ \approx +0.782 H_*$ and $\Lambda_{\mathrm{eff}} \neq \Lambda_{\Gcal}$,
+    while late-time $\Lambda_{\Gcal}/(3H_0^2) \approx 1.6\times 10^{-123}$
+    misses observed dark energy by $123$ orders of magnitude.
+  \item \emph{Relative-entropy normalization dichotomy (Theorem~\ref{thm:parity}):}
+    obtaining $+3\beta R$ from $-\ln\det(I - \beta\Rop)$ depends on omitting
+    the trace correction or normalization required for a nonnegative divergence
+    at flat space.
+\end{enumerate}
+
+Every one of these pathologies sits at $\beta\mathcal{R} \sim 1$ above the
+Planck scale fixed by $G_N = 48\pi\beta$ (Figure~\ref{fig:bh-parity}(c)). Thus,
+as an order-reduced EFT valid at $|\beta p^2| \ll 1$~\cite{Simon1990,Donoghue1994},
+the model reduces smoothly to general relativity at solar-system and
+astrophysical scales; as a fundamental theory, resolving the spin-$2$ ghost
+requires eliminating $C^2$ of \emph{either} sign from the quadratic action (for
+instance via nonlocal ghost-free infinite-derivative form factors acting on
+$\Box$~\cite{Biswas2012}), while grounding gravitational entropy in genuine
+spacetime-region algebras points toward entanglement equilibrium and
+Type~$\mathrm{II}_\infty$/$\mathrm{II}_1$ crossed
+products~\cite{Jacobson2016,BuenoMinSperanzaVisser2017,Witten2022,CLPW2023}.
+
+% ============================================================================
+\appendix
+\section{Variational Consistency and Bianchi Identity Checks}\label{app:variational}
+% ============================================================================
+
+The companion script \texttt{verify\_entropic\_gravity\_audit.py} checks the
+internal variational consistency of~\cite{Bianconi2025} symbolically and
+numerically:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Legendre elimination and Sectors $0,1,2$:} On the static
+    spherical metric $ds^2 = -A(r)dt^2 + B(r)dr^2 + C(r)d\Omega^2$ holding
+    mixed $\tGcal$ fixed, direct Euler--Lagrange variations of
+    $\sqrt{-g}\,\mathcal{R}_{\Gcal}$ match the modified Einstein tensors
+    of~\cite{Bianconi2025} across all three form grades (modulo two harmless
+    typos in~\cite{Bianconi2025}: an index-height slip
+    $\nabla^\rho\nabla_\eta[\Gcal_{(1)}]_{\rho\eta} \to \nabla^\rho\nabla^\eta[\Gcal_{(1)}]_{\rho\eta}$
+    and a commutator term in $\mathcal{D}^{(2)}_{\mu\nu}$ that vanishes under
+    $(\mu\nu)$-symmetrization).
+  \item \emph{Jacobi's formula vs.\ Fr\'echet derivative:} For non-commuting
+    matrices $[A, M] \neq 0$, $\delta\Tr(A\ln M)$ differs at $O(1)$ from
+    $\Tr(A M^{-1}\delta M)$ by the Daletskii--Krein Fr\'echet
+    derivative~\cite{Bhatia1997}, whereas for $A = I$ Jacobi's formula
+    $\delta\Tr\ln M = \Tr(M^{-1}\delta M)$ holds for any invertible~$M$ even
+    when $[M, \delta M] \neq 0$.
+  \item \emph{$U(1)$ invariance and Bianchi identity:} The Appendix~A Abelian
+    gauge sector of~\cite{Bianconi2025} is $U(1)$ gauge-invariant. The
+    contracted Bianchi identity $\nabla_\mu E^\mu{}_r = 0$ vanishes
+    symbolically at relative $O(\beta^2)$ on Schwarzschild and to $< 10^{-45}$
+    for the full nonlinear logarithm at tested points ($r = 5/2, 4$).
+\end{enumerate}
+
+% ============================================================================
+\section{Discrete Plaquette Gauge-Coupling Regularization}\label{app:lattice}
+% ============================================================================
+
+Separate from Bianconi's continuum action~\eqref{eq:bare-action} (where the
+Appendix~A gauge field enters additively inside the $2$-form block), we record
+a brief discrete lattice observation relevant to scalar-plaquette cochain
+regularizations (e.g.\ \texttt{wilson\_bianconi\_pinch} in discrete cochain
+models). Let $C^0 \xrightarrow{B_1} C^1 \xrightarrow{B_2} C^2$ ($B_2 B_1 = 0$)
+be a finite cochain complex with positive plaquette weights $g_f > 0$,
+$1$-cochain potential $A \in C^1$, and plaquette flux $\Phi = B_2 A$.
+
+\begin{proposition}[Multiplicative vs.\ Additive Wilson Plaquette Coupling]\label{prop:lattice}
+\leavevmode
+\begin{enumerate}
+  \item For the multiplicative scalar-plaquette toy
+    $S_{\mathrm{mult}}[g, A] := \sum_f [g_f\cos\Phi_f - 1 - \ln(g_f\cos\Phi_f)]$
+    ($|\Phi_f| < \pi/2$),
+    $\partial S_{\mathrm{mult}}/\partial\Phi_f = \tan\Phi_f - g_f\sin\Phi_f$
+    loses its linear Maxwell term at $g_f = 1$ ($\frac{1}{2}\Phi_f^3 + O(\Phi_f^5)$),
+    has wrong-sign curvature
+    $\left.\partial^2 S_{\mathrm{mult}}/\partial\Phi_f^2\right|_{\Phi_f=0} = 1 - g_f < 0$
+    for $g_f > 1$, and yields an expansive weight equilibrium
+    $g_f^* = 1/\cos\Phi_f > 1$ for $\Phi_f \neq 0$.
+  \item Replacing $S_{\mathrm{mult}}$ by the additive Wilson-type~\cite{Wilson1974}
+    action ($\alpha_{\mathrm{EM}} > 0$),
+    \begin{equation}\label{eq:wilson-lat}
+      S_{\mathrm{lat}}[g, A]
+      := \sum_f \Bigl[(g_f - 1 - \ln g_f)
+         + \alpha_{\mathrm{EM}}\,g_f\bigl(1 - \cos\Phi_f\bigr)\Bigr],
+    \end{equation}
+    restores linearized Maxwell equations
+    $\partial S_{\mathrm{lat}}/\partial\Phi_f = \alpha_{\mathrm{EM}} g_f \sin\Phi_f$
+    and local convexity
+    $\left.\partial^2 S_{\mathrm{lat}}/\partial\Phi_f^2\right|_{\Phi_f=0} = \alpha_{\mathrm{EM}} g_f > 0$;
+    gives $U(1)$ gauge invariance ($A \mapsto A + B_1\phi$) and current
+    conservation $B_1^\top J_{\mathrm{matter}} = 0$ for
+    $J_{\mathrm{matter}} := \alpha_{\mathrm{EM}} B_2^\top (\omega_g \odot \sin(B_2 A))$
+    with arbitrary plaquette weights $\omega_g$ purely from the cochain
+    identity $B_1^\top B_2^\top = (B_2 B_1)^\top = 0$; and yields a contractive
+    equilibrium $0 < g_f^* = [1 + \alpha_{\mathrm{EM}}(1 - \cos\Phi_f)]^{-1} < 1$
+    for $\Phi_f \not\equiv 0 \bmod 2\pi$. Replacing $1 - \cos\Phi_f$ by
+    $1 - \frac{1}{N}\operatorname{Re}\Tr(U_{01}U_{12}U_{23}U_{30})$ extends the
+    construction to non-Abelian $SU(N)$ plaquettes with local vertex invariance
+    $U_{ab} \mapsto h_a U_{ab} h_b^{-1}$.
+\end{enumerate}
+\end{proposition}
+
+\section*{Code Availability and Acknowledgments}
+The standalone symbolic and numerical verification script
+(\texttt{verify\_entropic\_gravity\_audit.py}) and figure generation script
+(\texttt{generate\_figures.py}) are archived alongside this manuscript.
+AI-assisted symbolic checking, numerical cross-checks, figure generation, and
+drafting tools were used in preparing this paper; all derivations, citations,
+and numerical outputs were reviewed and verified by the author.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
